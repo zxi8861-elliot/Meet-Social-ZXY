@@ -1,0 +1,2 @@
+export function exampleValue(tool,field){if(!field)return '';const node=tool.snapshot?.nodes?.find(n=>n.id===field.id),data=node?.data||{};return field.defaultValue??(field.type==='文本'?(data.text||data.prompt||field.example||''):(data.src||data.poster||field.example||''))}
+export function exampleOutputs(tool){return (tool.outputs||[]).filter(o=>o.enabled!==false).map(o=>{const node=tool.snapshot?.nodes?.find(n=>n.id===o.id),data=node?.data||{};return {...o,image:data.src||data.poster||tool.cover||'',text:data.text||'',crop:data.crop||data.posterCrop}})}

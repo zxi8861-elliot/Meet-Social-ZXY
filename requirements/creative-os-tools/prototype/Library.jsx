@@ -1,0 +1,29 @@
+import React,{useMemo,useState,useEffect} from 'react';
+import {Modal,Input,message,Switch,Dropdown} from 'antd';
+import {Search,SlidersHorizontal,Plus,Folder,ArrowLeft,ArrowDownUp,Image as ImageIcon,Video,Music,FileText} from 'lucide-react';
+import {useToolData} from './ToolStudio';
+import ResultViewer from './ResultViewer';
+import './library.css';
+const key='cbos-library-folders-v1';
+const readFolders=()=>{try{return JSON.parse(localStorage.getItem(key))||[{id:'example',name:'我的资产文件夹',date:'2026-11-27'}]}catch{return []}};
+const kinds=['全部','图片','视频','音频','文本'];
+export default function Library({page,onOpenCanvas}){
+ const {tools,runs,setRuns}=useToolData();
+ const [query,Q]=useState(''),[search,S]=useState(false),[kind,K]=useState('全部'),[reverse,R]=useState(false),[showIntermediate,I]=useState(()=>localStorage.getItem('cbos-intermediate-v03')==='true'),[folders,F]=useState(readFolders),[folder,OPEN]=useState(null),[preview,P]=useState(null),[newFolder,N]=useState(false),[folderName,NAME]=useState('');
+ useEffect(()=>{K('全部');OPEN(null);Q('');S(false)},[page]);
+ const assets=useMemo(()=>runs.flatMap(r=>(r.items||[]).map((item,index)=>({r,item,type:item.type||'图片',index,tool:tools.find(t=>t.id===r.toolId)}))).filter(({item})=>showIntermediate||!(item.isIntermediate||item.intermediate||item.role==='intermediate')),[runs,tools,showIntermediate]);
+ const queryMatch=x=>`${x.item.name||''} ${x.r.toolName||''}`.toLowerCase().includes(query.toLowerCase());
+ const matching=assets.filter(x=>queryMatch(x)&&(kind==='全部'||x.type===kind));
+ const sorted=[...matching].sort((a,b)=>(a.r.isoDate||'').localeCompare(b.r.isoDate||'')*(reverse?1:-1));
+ const groups=sorted.reduce((g,x)=>{let date=x.r.isoDate||String(x.r.created||'').slice(0,10).replaceAll('/','-')||'其他';(g[date]??=[]).push(x);return g},{});
+ const toggle=v=>{I(v);localStorage.setItem('cbos-intermediate-v03',String(v))};
+ const create=()=>{const name=folderName.trim();if(!name){message.error('请输入文件夹名称');return}const next=[...folders,{id:Date.now().toString(),name,date:new Date().toLocaleDateString('sv-SE')}];F(next);localStorage.setItem(key,JSON.stringify(next));NAME('');N(false);message.success('文件夹已创建')};
+ const openResult=x=>P({r:x.r,item:x.item,items:sorted.map(y=>({r:y.r,item:y.item,type:y.type})),tool:x.tool});
+ const count=t=>t==='全部'?assets.length:assets.filter(x=>x.type===t).length;
+ return <div className={'reference-library '+(page==='history'?'reference-history':'reference-assets')}>
+  <header className="reference-library-head"><div className="reference-title">{folder&&<button aria-label="返回资产库" onClick={()=>OPEN(null)}><ArrowLeft size={18}/></button>}<h1>{folder?folder.name:page==='assets'?'我的资产库':'生成历史'}</h1></div><div className="reference-library-actions"><label className="intermediate-switch"><Switch size="small" checked={showIntermediate} onChange={toggle}/> 显示工具中间生成物</label>{page==='assets'&&<>{search&&<Input autoFocus placeholder="搜索资产" aria-label="搜索资产" value={query} onChange={e=>Q(e.target.value)} allowClear/>}<button title="搜索" aria-label="搜索" onClick={()=>{S(!search);if(search)Q('')}}><Search size={19}/></button><Dropdown trigger={['click']} menu={{items:kinds.map(t=>({key:t,label:t,onClick:()=>K(t)}))}}><button title="筛选" aria-label="筛选资产"><SlidersHorizontal size={19}/></button></Dropdown><button className="reference-new" onClick={()=>N(true)}><Plus size={17}/> 新建</button></>}</div></header>
+  {page==='history'?<><div className="reference-history-toolbar"><div role="tablist">{kinds.map(t=><button role="tab" aria-selected={kind===t} className={kind===t?'active':''} key={t} onClick={()=>K(t)}>{t} <span>{count(t)}</span></button>)}</div><button aria-label="切换排序" title={reverse?'最早优先':'最新优先'} onClick={()=>R(!reverse)}><ArrowDownUp size={18}/></button></div><div className="reference-history-body">{Object.entries(groups).map(([date,items])=><section key={date}><h2>{date}</h2><div className="reference-history-grid">{items.map(x=>{const Icon=({图片:ImageIcon,视频:Video,音频:Music,文本:FileText})[x.type]||ImageIcon;return <button className="reference-history-card" key={x.item.id} title={x.item.name||x.r.toolName} onClick={()=>openResult(x)}>{x.item.image?<img src={x.item.image} alt={x.item.name||''}/>:<span className="reference-empty-image"><Icon/></span>}<span className="reference-type-badge"><Icon size={13}/></span></button>})}</div></section>)}{!sorted.length&&<div className="reference-empty">暂无生成内容</div>}</div></>:<div className="reference-asset-grid">{!folder&&folders.filter(f=>f.name.toLowerCase().includes(query.toLowerCase())).map(f=><button key={f.id} className="reference-asset-card" onClick={()=>OPEN(f)}><div className="reference-asset-thumb reference-folder"><Folder size={58} fill="#6548f9" stroke="#8d75ff"/></div><b>{f.name}</b><small>{f.date}</small></button>)}{!folder&&sorted.map(x=><button className="reference-asset-card" key={x.item.id} onClick={()=>openResult(x)}><div className="reference-asset-thumb">{x.item.image?<img src={x.item.image} alt={x.item.name||''}/>:<div className="reference-empty-image"><ImageIcon/></div>}</div><b>{x.item.name||x.r.toolName}</b><small>{x.r.isoDate||String(x.r.created||'').slice(0,10)}</small></button>)}{folder&&<div className="reference-empty">文件夹暂无内容</div>}</div>}
+  {preview&&<ResultViewer detail={preview} tool={preview.tool||{fields:[]}} setRuns={setRuns} onClose={()=>P(null)} onCanvas={(r,item)=>{if(preview.tool){P(null);onOpenCanvas(preview.tool,item,false,r)}else message.info('暂无关联画布')}} onRetry={(r,item)=>{setRuns(all=>all.map(run=>run.id===r.id?{...run,items:run.items.map(i=>i.id===item.id?{...i,status:'排队中',simulationStarted:Date.now(),simulationOutcome:'成功'}:i)}:run));P(null)}}/>}
+  <Modal title="新建文件夹" open={newFolder} onCancel={()=>N(false)} onOk={create} okText="创建" cancelText="取消"><Input placeholder="请输入文件夹名称" value={folderName} onChange={e=>NAME(e.target.value)} onPressEnter={create}/></Modal>
+ </div>
+}
