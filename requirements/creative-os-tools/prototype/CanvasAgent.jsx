@@ -11,12 +11,13 @@ const questions=[{title:'这批创意要覆盖哪些版位？（决定最终出�
 const demoFiles=[1,2,3].map(n=>({id:'demo-'+n,name:'创意方向 '+n,image:'/assets/tools-'+n+'.png'}));
 const fresh=()=>({id:uid(),title:'新会话',messages:[],question:-1,answers:[[],[],[]],files:[]});
 function readChats(){try{return JSON.parse(localStorage.getItem('cbos-agent-chats-v1'))||[]}catch{return []}}
-export default function CanvasAgent({onClose,onViewTool,onInsert,selectedNodes=[]}){
+export default function CanvasAgent({onClose,onViewTool,onInsert,selectedNodes=[],initialToolId=''}){
  const {tools,setRuns}=useToolData(),available=tools.filter(t=>t.status==='已上架');
- const [chats,SC]=useState(readChats),[current,SI]=useState(()=>fresh()),[text,ST]=useState(''),[skill,SS]=useState(''),[toolId,TI]=useState(''),[menu,SM]=useState(''),[history,SH]=useState(false),[search,SQ]=useState(''),[expanded,SE]=useState(false),[files,SF]=useState(false),[refs,SR]=useState([]),[err,SET_ERR]=useState(''),[values,SV]=useState({}),[mode,MODE]=useState('快速'),[toolQuery,TQ]=useState(''),[mediaPreview,MP]=useState({});
+ const [chats,SC]=useState(readChats),[current,SI]=useState(()=>fresh()),[text,ST]=useState(''),[skill,SS]=useState(''),[toolId,TI]=useState(initialToolId),[menu,SM]=useState(''),[history,SH]=useState(false),[search,SQ]=useState(''),[expanded,SE]=useState(false),[files,SF]=useState(false),[refs,SR]=useState([]),[err,SET_ERR]=useState(''),[values,SV]=useState({}),[mode,MODE]=useState('快速'),[toolQuery,TQ]=useState(''),[mediaPreview,MP]=useState({});
  const ER=value=>{SET_ERR(value);if(value)message.error(value)};
  const [mentionIndex,MI]=useState(0);const mentionMatches=available.filter(t=>(t.name+' '+(t.description||'')).toLowerCase().includes(toolQuery.toLowerCase()));const selectMention=t=>{TI(t.id);SS('');SM('');SV({});MP({});ST(v=>v.replace(/@[^\s@]*$/, ''));TQ('');MI(0)};
  const upload=useRef(null),body=useRef(null),composeTool=available.find(t=>t.id===toolId),tool=available.find(t=>t.id===(toolId||current.activeToolId)),fields=tool?.fields?.filter(f=>f.mode==='动态暴露'&&f.selected!==false)||[];
+ useEffect(()=>{sessionStorage.removeItem('cbos-agent-open-tool')},[]);
  useEffect(()=>{localStorage.setItem('cbos-agent-chats-v1',JSON.stringify(chats))},[chats]);
  useEffect(()=>{if(body.current)body.current.scrollTop=body.current.scrollHeight},[current.messages,current.question]);
  const save=c=>{SI(c);if(c.messages.length)SC(xs=>[c,...xs.filter(x=>x.id!==c.id)])};
