@@ -21,3 +21,7 @@
 .history-card-actions button:hover{background:#34343b}
 .history-input-preview{min-width:160px;color:#e6e6ef}.history-input-preview img,.history-input-preview video{border-radius:8px;background:#19191e}.history-input-preview audio{max-width:240px}
 .history-preview-example{display:block;margin-top:6px;color:#a9a0d8;font-size:11px}
+.history-input-preview-list{width:min(280px,70vw);max-height:min(400px,60vh);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.history-input-preview-list .history-input-preview{max-height:none;max-width:none;overflow:visible}
+.history-input-preview-list .history-input-preview+.history-input-preview{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff18}
+.history-input-preview-list .history-input-preview img,.history-input-preview-list .history-input-preview video{width:auto;max-width:100%;max-height:200px}
