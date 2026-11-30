@@ -14,3 +14,14 @@
 .tool-market-page .market-tabs{display:flex;gap:8px;border:0;width:max-content;margin:26px 0 22px}.tool-market-page .market-tabs button{min-width:72px;margin:0;padding:10px 18px;border:0;border-radius:12px;color:#aaaab0;background:#1c1c1f;font-size:14px;line-height:20px}.tool-market-page .market-tabs button:hover{background:#2a2a2e;color:#f4f4f5}.tool-market-page .market-tabs button.active{border:0;background:#f4f4f5;color:#141416}
 .tool-market-page .market-sort-trigger{height:40px;min-width:150px;padding:0 14px;background:#202023;border:1px solid #39393e;border-radius:11px;color:#eee;display:inline-flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px;cursor:pointer}.tool-market-page .market-sort-trigger:hover,.tool-market-page .market-sort-trigger[aria-expanded=true]{border-color:#7f70c9}.market-sort-trigger svg{color:#a9a9b0;transition:transform .18s}.market-sort-trigger svg.open{transform:rotate(180deg)}
 .market-sort-popover .ant-popover-inner{padding:8px!important;background:#252527!important;border:1px solid #414145;border-radius:12px!important;box-shadow:0 12px 32px #0008!important}.market-sort-popover .ant-popover-arrow{display:none}.market-sort-menu{min-width:190px;color:#f2f2f3}.market-sort-label{padding:8px 10px;color:#99999f;font-size:12px}.market-sort-menu button{width:100%;border:0;border-radius:7px;background:transparent;color:#ededf0;padding:9px 10px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-size:13px}.market-sort-menu button:hover{background:#38383c}.market-sort-check{color:#a7a7ad}.market-sort-divider{height:1px;background:#454549;margin:6px 4px}
+
+/* 工具输入与生成历史各自滚动，保持左侧操作面板可见。 */
+@media (min-width: 851px) {
+  .showcase-page { height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+  .showcase-layout { flex:1; min-height:0; width:100%; box-sizing:border-box; align-items:stretch; overflow:hidden; }
+  .showcase-form { min-height:0; display:flex; flex-direction:column; }
+  .showcase-form > header, .showcase-form > footer { flex:none; }
+  .showcase-inner { flex:1; min-height:0; overflow-y:auto; }
+  .showcase-layout > .run-history { min-height:0; }
+  .showcase-layout .history-content { min-height:0; }
+}
