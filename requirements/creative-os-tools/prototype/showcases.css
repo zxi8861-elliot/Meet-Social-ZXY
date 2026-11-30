@@ -27,3 +27,11 @@
 }
 
 .showcase-form>footer{display:flex;align-items:stretch;gap:10px}.showcase-form>footer .footer-example{margin:0;flex:none}.showcase-form>footer .showcase-example{height:100%;margin:0;padding:10px 14px}.showcase-form>footer button.accent{width:auto;flex:1}
+/* 工具信息头部：封面、名称及版本，右侧提供说明。 */
+.showcase-form>header,.tool-identity{align-items:flex-start;padding:20px;border-bottom:1px solid #29292e;gap:14px}
+.showcase-cover,.tool-identity-cover{width:56px;height:56px;border-radius:10px}
+.tool-header-title{justify-content:flex-start;align-items:center;gap:8px}
+.tool-header-title h1,.tool-header-title strong{flex:0 1 auto;line-height:24px;font-size:15px}
+.tool-header-content p{margin:6px 0 0;color:#9696a5;line-height:1.55}
+.showcase-form>header .tool-intro-link,.tool-identity .tool-intro-link{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 0;border:0;background:transparent;color:#a4a4b1;font-size:12px;white-space:nowrap}
+.showcase-form>header .tool-intro-link:hover,.tool-identity .tool-intro-link:hover{color:#fff;background:transparent}
