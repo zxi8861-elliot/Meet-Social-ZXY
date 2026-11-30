@@ -11,7 +11,7 @@ export default function ToolIntroduction({tool,onBack,onStart,onAgent,onWorkflow
  const outputs=(tool.outputs||[]).filter(o=>o.enabled!==false),nodes=tool.snapshot?.nodes||[];
  const icon=type=>type==='图片'?<ImageIcon size={15}/>:type==='视频'?<Film size={15}/>:type==='音频'?<Music size={15}/>:<FileText size={15}/>;
  const nodeFor=id=>nodes.find(n=>n.id===id);
- const getImage=n=>n?.data?.src||n?.data?.poster;
+ const getImage=n=>n?.data?.kind==='视频'?n?.data?.poster:(n?.data?.src||n?.data?.poster);
  const getCrop=n=>n?.data?.crop||n?.data?.posterCrop;
  const results=outputs.map(o=>({output:o,node:nodeFor(o.id)}));
  const Media=({src,crop,label})=><button className="intro-tile" title={'放大查看'+label} onClick={()=>P({src,crop,label})}><span className="intro-media-frame" style={crop?{aspectRatio:`${crop.w} / ${crop.h}`,width:crop.w>=crop.h?'100%':'auto',height:crop.w>=crop.h?'auto':'100%'}:undefined}><MediaCover src={src} crop={crop} alt={label}/></span></button>;
