@@ -54,3 +54,4 @@ footer button.accent{background:#f4f4f5!important;color:#161618!important;border
 .intro-dialog{width:min(560px,100%)}
 
 .intro-dialog-wrap{width:min(1060px,100%);display:flex;flex-direction:column;align-items:flex-end;gap:12px}.intro-dialog-wrap .intro-dialog{width:100%;height:min(860px,calc(92vh - 34px))}.intro-hide-next{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px;cursor:pointer;padding:0 4px}.intro-hide-next input{width:15px;height:15px;accent-color:#8979ff;margin:0}.tool-intro-link{flex:none;align-self:flex-start;border:1px solid #44444a;border-radius:7px;padding:6px 9px;color:#d1cbea;line-height:1.2}.tool-intro-link:hover{background:#303036;color:#fff}
+.intro-stacked .intro-fields,.intro-stacked .intro-results{grid-template-columns:repeat(auto-fill,minmax(120px,150px))}.intro-stacked .intro-field,.intro-stacked .intro-result{max-width:150px}.intro-stacked .intro-tile,.intro-stacked .intro-no-media{max-width:134px;max-height:134px}
