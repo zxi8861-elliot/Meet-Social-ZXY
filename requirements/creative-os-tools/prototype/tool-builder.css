@@ -14,3 +14,5 @@
 .builder-node[open]{overflow:hidden;background:#1c1c20}
 .builder-node[open]>summary{background:#29292e}
 .builder-node[open]>.builder-node-body{background:#1e1e22;border-top-color:#3a3a40}
+/* 输出配置与上方节点标题之间保留呼吸空间。 */
+.builder-output .compact-node-body{padding-top:12px}
