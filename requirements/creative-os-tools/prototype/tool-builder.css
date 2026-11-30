@@ -36,3 +36,25 @@
 .builder .tool-create-columns{min-height:0}
 .builder .tool-create-right{min-height:0}
 .builder .tool-create-right .builder-list>.builder-node,.builder .tool-create-right .builder-list>.builder-more{flex:0 0 auto}
+/* 创建弹窗沿用工具说明的深色背景和柔和层级。 */
+.builder.tool-create-dialog{background:#141417;border:1px solid #ffffff1c;border-radius:22px;box-shadow:0 32px 90px #000b,0 0 0 1px #ffffff08 inset}
+.builder.tool-create-dialog>header{padding:23px 28px 20px;border-bottom:1px solid #ffffff12;background:radial-gradient(ellipse at 82% -70%,#393932 0%,transparent 55%)}
+.builder>header h2{font-size:21px;font-weight:600;color:#f7f7fa;letter-spacing:-.01em}
+.builder .builder-intro{margin-top:7px;color:#a1a1b0;line-height:1.6}
+.builder>header>button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff1f;border-radius:50%;background:#ffffff0d;color:#d4d4da;font-size:22px;line-height:1}
+.builder>header>button:hover{background:#ffffff1c;color:#fff}
+.builder .tool-create-left,.builder .tool-create-right{padding:22px 26px;background:transparent}
+.builder .tool-create-left{border-color:#ffffff10}
+.builder-section-head h3{color:#e9e9f0;font-size:15px}
+.builder-section-head h3 small,.builder-section-head p{color:#9292a1}
+.builder .builder-node{background:#1c1c21;border-color:#ffffff14;border-radius:12px}
+.builder .builder-node[open]{background:#17171c;border-color:#7569c17d}
+.builder .builder-node[open]>summary{background:#202027}
+.builder .builder-node[open]>.builder-node-body{background:#17171c;border-color:#ffffff10}
+.builder .builder-node-icon{background:#2c2c33;border-radius:9px;color:#a1a1ae}
+.builder .node-type{background:#ffffff0c;color:#a3a3b1}
+.builder .builder-more{border-color:#ffffff12}
+.builder.tool-create-dialog>footer{padding:15px 28px;border-top:1px solid #ffffff12;background:#101014d9}
+.builder.tool-create-dialog>footer button{border-radius:10px;padding:9px 17px;font-size:13px}
+.builder.tool-create-dialog>footer .soft{border:1px solid #ffffff1c;background:#ffffff0f;color:#ececf2}
+.builder.tool-create-dialog>footer .soft:hover{background:#ffffff1b}
