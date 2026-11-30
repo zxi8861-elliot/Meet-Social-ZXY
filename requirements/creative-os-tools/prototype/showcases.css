@@ -35,3 +35,5 @@
 .tool-header-content p{margin:6px 0 0;color:#9696a5;line-height:1.55}
 .showcase-form>header .tool-intro-link,.tool-identity .tool-intro-link{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 0;border:0;background:transparent;color:#a4a4b1;font-size:12px;white-space:nowrap}
 .showcase-form>header .tool-intro-link:hover,.tool-identity .tool-intro-link:hover{color:#fff;background:transparent}
+.showcase-form>footer .showcase-example{min-height:46px;border-radius:12px;font-size:14px;font-weight:600;background:#151516;color:#f4f4f5;border:1px solid #f4f4f5}
+.showcase-form>footer .showcase-example:hover{background:#2a2a2d;color:#fff}

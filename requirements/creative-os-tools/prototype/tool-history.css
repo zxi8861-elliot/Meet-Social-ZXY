@@ -25,3 +25,12 @@
 .history-input-preview-list .history-input-preview{max-height:none;max-width:none;overflow:visible}
 .history-input-preview-list .history-input-preview+.history-input-preview{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff18}
 .history-input-preview-list .history-input-preview img,.history-input-preview-list .history-input-preview video{width:auto;max-width:100%;max-height:200px}
+/* 选择框常驻，选中后显示批量操作。 */
+.history-card .history-select-item{position:absolute;z-index:3;top:9px;left:9px;width:17px;height:17px;accent-color:#8979ff;cursor:pointer;opacity:1;visibility:visible}
+.history-table-wrap td input[type=checkbox]{width:16px;height:16px;accent-color:#8979ff;cursor:pointer}
+.history-views>button[aria-label="刷新结果"]{margin-left:6px;border:1px solid #37373e;border-radius:8px}
+
+.history-search.open{width:220px;max-width:42vw;padding-right:10px;color:#aaa;gap:8px}
+.history-search.open input{flex:1;min-width:0;width:auto;height:34px;font-size:12px}
+.history-search.open svg{flex:none;pointer-events:none}
+.history-views>button[aria-label="刷新结果"]{width:30px;height:30px;margin-left:6px;border-radius:7px}
