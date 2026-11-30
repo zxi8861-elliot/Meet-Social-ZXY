@@ -22,3 +22,11 @@
 .builder-node-body>label.builder-check{display:flex;align-items:center;gap:8px;width:auto;white-space:nowrap}.builder-node-body>label.builder-check>input[type=checkbox]{display:inline-block;flex:none;width:16px;height:16px;margin:0;padding:0;accent-color:#8573f7}
 /* 所有弹窗底部的主要操作统一为浅色。 */
 footer button.accent{background:#f4f4f5!important;color:#161618!important;border:0!important}footer button.accent:hover{background:#fff!important}
+
+/* 输入与输出并排展示；内容较多时在弹窗内滚动。 */
+.intro-dialog{width:min(900px,100%);height:min(490px,85vh)}
+.intro-hero{height:140px;flex:none}.intro-hero-copy{top:28px}.intro-hero h1{font-size:30px}.intro-hero-copy p{margin-top:10px}
+.intro-stacked{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:start;gap:18px;padding:18px 32px 26px}.intro-stacked .intro-group{min-width:0}.intro-stacked .intro-group+.intro-group{margin:0}.intro-stacked .intro-group h2{margin:0 0 12px}.intro-stacked .intro-fields,.intro-stacked .intro-results{margin:0;gap:10px}.intro-stacked .intro-field,.intro-stacked .intro-result{width:calc(50% - 5px);max-width:150px}.intro-flow-arrow{align-self:center;display:grid;place-items:center;filter:drop-shadow(0 0 10px #a789ff88)}.intro-flow-arrow svg{width:76px;height:auto;overflow:visible}
+@media(max-width:700px){.intro-dialog{height:min(600px,90vh)}.intro-hero{height:140px}.intro-hero h1{font-size:24px}.intro-stacked{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px;padding:16px}.intro-flow-arrow svg{width:32px}.intro-stacked .intro-field,.intro-stacked .intro-result{width:100%;max-width:none}.intro-stacked .intro-group h2{font-size:13px;gap:6px}.intro-footer{padding:12px 16px;gap:8px}}
+
+.intro-flow-arrow{align-self:start;margin-top:50px}
