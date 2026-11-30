@@ -83,3 +83,6 @@ footer button.accent{background:#f4f4f5!important;color:#161618!important;border
 @media(max-width:700px){.intro-dialog-wrap .intro-dialog{height:auto;max-height:calc(94vh - 34px)}.intro-hero{height:auto;padding:24px 20px 18px}.intro-hero-copy{inset:auto}.intro-hero h1{font-size:20px}.intro-close{top:22px;right:20px}.intro-stacked{padding:0 20px 22px}.intro-stacked .intro-fields{display:flex}.intro-footer{padding:12px 20px}.intro-footer button{flex:none}.intro-scroll-hint{display:none}}
 
 .intro-overlay{grid-template-columns:minmax(0,1fr);justify-items:center}.intro-dialog-wrap{min-width:0}.intro-stacked .intro-group,.intro-carousel{min-width:0}
+.intro-footer .intro-hide-next{flex:none;color:#a5a5b1;padding:0;font-size:12px;white-space:nowrap}
+.intro-footer .intro-footer-spacer{flex:1}
+@media(max-width:520px){.intro-footer{flex-wrap:wrap}.intro-footer .intro-hide-next{flex:1 0 100%}.intro-footer .intro-footer-spacer{display:none}}
