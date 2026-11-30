@@ -8,3 +8,10 @@
 .custom-parameter-group-title{margin:0 0 2px;color:#c3c2cc;font-size:12px;line-height:1.4}
 .custom-parameter-group .custom-parameters-row{width:100%;min-width:0;overflow-x:auto}
 .custom-parameter-group .custom-parameter-item{margin:0}
+/* 输出项与输入内容分开，每个输出保留独立的一组控件。 */
+.custom-parameters[aria-label="输出自定义参数"]{margin-top:20px;padding-top:16px;border-top:1px solid #ffffff1a}
+.custom-parameters[aria-label="输出自定义参数"] h3{margin:0 0 14px;color:#a2a2ad;font-size:12px;font-weight:500}
+.custom-parameters[aria-label="输出自定义参数"] .custom-parameter-group+.custom-parameter-group{margin-top:15px}
+.custom-parameters[aria-label="输出自定义参数"] .custom-parameter-group-title{display:flex;align-items:center;gap:6px;margin:0 0 3px;color:#eee;font-size:14px;font-weight:550;line-height:1.4}
+.custom-parameter-group-title em{font-style:normal;font-size:10px;font-weight:500;line-height:1;padding:4px 6px;border-radius:4px;background:#353538;color:#aaa}
+.custom-parameter-group-title em.parameter-output-badge{background:#293d58;color:#a3c8f5}

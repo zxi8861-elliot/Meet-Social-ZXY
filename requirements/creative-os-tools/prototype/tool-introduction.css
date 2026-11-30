@@ -86,3 +86,5 @@ footer button.accent{background:#f4f4f5!important;color:#161618!important;border
 .intro-footer .intro-hide-next{flex:none;color:#a5a5b1;padding:0;font-size:12px;white-space:nowrap}
 .intro-footer .intro-footer-spacer{flex:1}
 @media(max-width:520px){.intro-footer{flex-wrap:wrap}.intro-footer .intro-hide-next{flex:1 0 100%}.intro-footer .intro-footer-spacer{display:none}}
+.intro-custom-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.intro-custom-tags span{padding:3px 8px;border:1px solid #8075b63d;border-radius:6px;background:#7562bb1f;color:#c7bdf3;font-size:11px;line-height:1.3}
