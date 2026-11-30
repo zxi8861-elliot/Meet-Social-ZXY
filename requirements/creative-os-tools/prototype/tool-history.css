@@ -20,3 +20,4 @@
 .history-card-actions>button,.history-card-actions .ant-dropdown-trigger{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff32;border-radius:8px;background:#151519e8;color:#f3f3f5;cursor:pointer;box-shadow:0 2px 8px #0006}
 .history-card-actions button:hover{background:#34343b}
 .history-input-preview{min-width:160px;color:#e6e6ef}.history-input-preview img,.history-input-preview video{border-radius:8px;background:#19191e}.history-input-preview audio{max-width:240px}
+.history-preview-example{display:block;margin-top:6px;color:#a9a0d8;font-size:11px}
