@@ -58,3 +58,14 @@
 .builder.tool-create-dialog>footer button{border-radius:10px;padding:9px 17px;font-size:13px}
 .builder.tool-create-dialog>footer .soft{border:1px solid #ffffff1c;background:#ffffff0f;color:#ececf2}
 .builder.tool-create-dialog>footer .soft:hover{background:#ffffff1b}
+/* 将输出命名与生成参数分为两个紧凑的设置区。 */
+.builder-output .builder-setting-heading{display:flex;align-items:center;gap:6px;margin:0 0 7px}
+.builder-output .builder-setting-heading .builder-naming-label{margin:0;color:#dedee6;font-size:12px;font-weight:500}
+.builder-output .builder-setting-heading .builder-naming-label small{color:#8c8c99;font-size:11px;font-weight:400}
+.builder-output .builder-setting-heading .builder-check{margin:0!important}
+.builder-output .builder-setting-info{display:inline-grid;place-items:center;padding:2px;border:0;background:transparent;color:#8c8c9b;cursor:help}
+.builder-output .builder-setting-info:hover,.builder-output .builder-setting-info:focus-visible{color:#d6cef9}
+.builder-output .builder-naming-textarea{min-height:48px}
+.builder-output .builder-naming-caption{margin:9px 0 6px}
+.builder-output .builder-parameters{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1c}
+.builder-output .builder-parameter-options{margin-top:6px;gap:18px}
