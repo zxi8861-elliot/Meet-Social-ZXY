@@ -25,3 +25,5 @@
   .showcase-layout > .run-history { min-height:0; }
   .showcase-layout .history-content { min-height:0; }
 }
+
+.showcase-form>footer{display:flex;align-items:stretch;gap:10px}.showcase-form>footer .footer-example{margin:0;flex:none}.showcase-form>footer .showcase-example{height:100%;margin:0;padding:10px 14px}.showcase-form>footer button.accent{width:auto;flex:1}

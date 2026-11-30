@@ -29,3 +29,5 @@
 .tool-market-page .market-sort.ant-select{background:none;border:0;padding:0}.tool-market-page .market-sort.ant-select .ant-select-selector{height:40px!important;background:#202023!important;border-color:#39393e!important;border-radius:11px!important}.output-ratio-row .ant-select{width:170px;flex:none}.tool-field>.ant-select{width:100%}.tool-field>.ant-select .ant-select-selector{min-height:48px;background:#29292a!important;border-color:transparent!important;border-radius:12px!important}.history-filters>.ant-select{min-width:120px}
 .detail-page .run-button.accent,.detail-page .production-drawer .accent,.detail-page .batch-confirm .accent{background:linear-gradient(110deg,#6738f6,#418ef6)!important;color:#fff!important}
 .example-fill-row{display:flex;justify-content:flex-end;margin-bottom:10px}.example-fill-row button{color:#bdb0ff;padding:5px 9px;border:1px solid #46404e;border-radius:6px}
+
+.detail-page .run-footer{display:flex;align-items:stretch;gap:10px}.detail-page .run-footer .footer-example{margin:0;flex:none}.detail-page .run-footer .showcase-example{height:100%;margin:0;padding:10px 14px}.detail-page .run-footer .run-button{width:auto;flex:1}
