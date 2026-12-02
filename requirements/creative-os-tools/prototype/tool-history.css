@@ -34,3 +34,9 @@
 .history-search.open input{flex:1;min-width:0;width:auto;height:34px;font-size:12px}
 .history-search.open svg{flex:none;pointer-events:none}
 .history-views>button[aria-label="刷新结果"]{width:30px;height:30px;margin-left:6px;border-radius:7px}
+
+.simple-status.aborted{background:#34343b;color:#c7c7d0}.history-type-placeholder:has(+ .simple-status.aborted){background:#202025;color:#aaa}
+
+.history-card{container-type:inline-size}.history-card .history-abort-button{position:absolute;z-index:4;top:calc(50cqw + 24px);left:50%;transform:translateX(-50%);padding:7px 13px;border:1px solid #66636c;border-radius:8px;background:#18181dec;color:#eee;font-size:12px;line-height:1.2;white-space:nowrap;cursor:pointer}.history-card .history-abort-button:hover{background:#303037;border-color:#aaa}.history-card .history-abort-button:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
+
+.history-abort-batch{flex:none;margin-left:4px;padding:6px 11px;border:1px solid #7e5459;border-radius:7px;color:#f5a0a0;background:#49272c;font-size:12px;line-height:1.4;white-space:nowrap;cursor:pointer}.history-abort-batch:hover{background:#69353b;border-color:#bb7076}.history-table-wrap .history-table-batch td{padding:14px 12px 10px;background:#1b1b1f;border-bottom:1px solid #303038}.history-table-wrap tbody .history-table-batch:hover{background:transparent;cursor:default}.history-table-batch-header{display:flex;align-items:center;gap:10px;min-width:680px;color:#b7b7c1;font-size:12px}.history-table-batch-header small{color:#c5b8ff;background:#34303f;border-radius:5px;padding:3px 6px}.history-table-batch-header .history-run-inputs{min-width:120px}
