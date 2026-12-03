@@ -39,3 +39,4 @@
 .showcase-form>footer .showcase-example:hover{background:#2a2a2d;color:#fff}
 .special-requirements{margin:20px 0;border-top:1px solid #34343b;padding-top:16px;color:#eee}.special-requirements summary{cursor:pointer;font-size:14px;font-weight:600}.special-requirements summary small{font-size:12px;font-weight:400;color:#888}.special-requirements p{color:#999;font-size:12px;margin:10px 0}.special-requirements textarea{width:100%;min-height:78px;background:#202024;border:1px solid #44444b;border-radius:8px;padding:10px;color:white;resize:vertical}
 .share-demo label{display:block;padding:10px 0;color:#eee}.share-demo input{accent-color:#8b7aff}.share-demo-hint{font-size:12px;color:#aaa;line-height:1.5}.share-demo button{margin-top:12px}
+.showcase-form .showcase-text-fields textarea{height:48px;min-height:48px;max-height:132px;line-height:22px;overflow:auto;resize:vertical}

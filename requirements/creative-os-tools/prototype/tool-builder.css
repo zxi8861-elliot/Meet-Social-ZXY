@@ -191,3 +191,6 @@
 .builder-nonmodal .drawer-popover .drawer-search{margin-bottom:14px!important}.drawer-search input{min-width:0;flex:1}.drawer-search select{width:78px;flex:none;border:0;border-left:1px solid #44444e;outline:0;background:#242429;color:#e0e0e7;padding:0 5px 0 10px;height:34px;font-size:12px;cursor:pointer}
 
 .drawer-naming-group .builder-naming-caption{margin:0;color:#aaaab5;font-size:12px}.drawer-naming-group .naming-variables{margin-top:8px}
+
+/* 参数宽度不足时换行，保持选项完整并与节点名称对齐。 */
+.drawer-param-choices{flex-wrap:wrap;overflow-x:visible;row-gap:8px}

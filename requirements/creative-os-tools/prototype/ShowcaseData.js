@@ -22,13 +22,13 @@ const common={category:'业务案例',scope:'个人私有',status:'已上架',ve
 const textNode=(id,title,x,y,text='')=>({id,type:'media',position:{x,y},data:{kind:'文本',title,text}});
 const honorFlow={nodes:[
  image('honor-source','原始产品图',0,240,'/assets/honor-workflow-source.jpg',{inputDescription:'上传一张产品广告原图'}),
- textNode('honor-brief-9','9:16 扩图补充说明',0,570,''),
- textNode('honor-brief-16','16:9 扩图补充说明',0,900,''),
+ textNode('honor-brief-9','9:16 扩图补充说明',0,570,'无'),
+ textNode('honor-brief-16','16:9 扩图补充说明',0,900,'无'),
  textNode('honor-prompt-9','9:16 扩图提示词',400,350,honorPrompts.vertical),
  textNode('honor-prompt-16','16:9 扩图提示词',400,800,honorPrompts.wide),
  image('honor-expanded-9','9:16 扩图结果',800,350,'/assets/honor-workflow-vertical.jpg',{ratio:'9:16',prompt:'结合原始产品图和 9:16 扩图提示词生成竖版图片。'}),
  image('honor-expanded-16','16:9 扩图结果',800,800,'/assets/honor-workflow-wide.jpg',{ratio:'16:9',prompt:'结合原始产品图和 16:9 扩图提示词生成横版图片。'}),
- textNode('honor-video-brief','视频补充说明',1200,720,''),
+ textNode('honor-video-brief','视频补充说明',1200,720,'无'),
  textNode('honor-video-prompt','视频生成提示词',1200,400,honorPrompts.video),
  video('honor-video-1','1:1 视频',1650,50,honor,'根据原图和视频提示词生成方版视频。','1:1'),
  video('honor-video-9','9:16 视频',1650,400,honorV,'根据竖版扩图和视频提示词生成竖版视频。','9:16'),
@@ -39,7 +39,7 @@ const honorFlow={nodes:[
  edge('honor-source','honor-video-prompt'),edge('honor-expanded-9','honor-video-prompt'),edge('honor-expanded-16','honor-video-prompt'),edge('honor-video-brief','honor-video-prompt'),
  edge('honor-video-prompt','honor-video-1'),edge('honor-source','honor-video-1'),edge('honor-video-prompt','honor-video-9'),edge('honor-expanded-9','honor-video-9'),edge('honor-video-prompt','honor-video-16'),edge('honor-expanded-16','honor-video-16') ]};
 export const cases=[
- {...common,id:'showcase-honor-workflow',caseKey:'honor-flow',name:'Honor电商图转视频',tags:['Honor','电商'],description:'上传原图并填写补充说明，生成两个比例的扩图与三条视频。',cover:'/assets/honor-workflow-source.jpg',exampleImage:'/assets/honor-workflow-source.jpg',fields:[field('honor-source','产品原图','图片',{description:'上传一张产品广告原图'}),field('honor-brief-9','9:16 扩图补充说明','文本',{required:false,description:'选填，补充竖版布局、留白或安全区要求'}),field('honor-brief-16','16:9 扩图补充说明','文本',{required:false,description:'选填，补充横版延展或版式要求'}),field('honor-video-brief','视频补充说明','文本',{required:false,description:'选填，补充镜头、运动节奏或画面要求'})],outputs:[out('honor-expanded-9','9:16 扩图','图片'),out('honor-expanded-16','16:9 扩图','图片'),out('honor-video-1','1:1 视频','视频'),out('honor-video-9','9:16 视频','视频'),out('honor-video-16','16:9 视频','视频')],snapshot:honorFlow},
+ {...common,id:'showcase-honor-workflow',caseKey:'honor-flow',name:'Honor电商图转视频',tags:['Honor','电商'],description:'上传原图并填写补充说明，生成两个比例的扩图与三条视频。',cover:'/assets/honor-workflow-source.jpg',exampleImage:'/assets/honor-workflow-source.jpg',fields:[field('honor-source','产品原图','图片',{description:'上传一张产品广告原图'}),field('honor-brief-9','9:16 扩图补充说明','文本',{required:false,defaultValue:'无',description:'选填，补充竖版布局、留白或安全区要求'}),field('honor-brief-16','16:9 扩图补充说明','文本',{required:false,defaultValue:'无',description:'选填，补充横版延展或版式要求'}),field('honor-video-brief','视频补充说明','文本',{required:false,defaultValue:'无',description:'选填，补充镜头、运动节奏或画面要求'})],outputs:[out('honor-expanded-9','9:16 扩图','图片'),out('honor-expanded-16','16:9 扩图','图片'),out('honor-video-1','1:1 视频','视频'),out('honor-video-9','9:16 视频','视频'),out('honor-video-16','16:9 视频','视频')],snapshot:honorFlow},
  {...common,id:'showcase-ratio',caseKey:'ratio',cover:honor,exampleImage:honor,name:'单图多比例视频',description:'一张图生成 1:1、16:9、9:16 三条视频。',fields:[field('source','产品原图','图片',{description:'请上传 1:1 的荣耀产品图'})],outputs:[out('v1','1:1 视频','视频'),out('v16','16:9 视频','视频'),out('v9','9:16 视频','视频')],snapshot:{...single,nodes:single.nodes.map(n=>n.data.kind==='视频'?{...n,data:{...n.data,mockVideo:false,src:n.id==='v1'?'/assets/honor-square.mp4':n.id==='v9'?'/assets/honor-vertical.mp4':'/assets/honor-wide.mp4',poster:n.id==='v1'?'/assets/honor-square-poster.jpg':n.id==='v9'?'/assets/honor-vertical-poster.jpg':'/assets/honor-wide-poster.jpg'}}:n)}},
  {...common,id:'showcase-multiframe',caseKey:'multi',cover:trip,exampleImage:trip,name:'多图关键帧视频',description:'输入三张关键帧图片，合成一条视频。',fields:[field('frame1','关键帧 1','图片'),field('frame2','关键帧 2','图片'),field('frame3','关键帧 3','图片')],outputs:[out('video','合成视频','视频')],snapshot:multi},
  {...common,id:'showcase-watermark',caseKey:'watermark',cover:'/assets/tools-6.png',exampleImage:'/assets/tools-6.png',name:'去水印与品牌水印视频',description:'上传原图，按固定流程去水印、改尺寸、生成视频并添加水印。',fields:[field('source','原始图片','图片'),field('resized','裁剪与调整尺寸','图片',{selected:false,customParametersEnabled:true,openParameters:['ratio','cropMode']})],outputs:[out('final','最终视频','视频')],snapshot:watermark},
