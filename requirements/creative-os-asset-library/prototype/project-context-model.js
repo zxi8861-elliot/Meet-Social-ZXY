@@ -1,5 +1,5 @@
 export function assetToCanvasData(a){
- const title=a.name||'项目素材';const extra={...(a.note?{assetNote:a.note}:{}),...(a.role?{assetRole:a.role}:{})};
+ const title=a.name||'项目素材';const extra={...(a.kind?{assetKind:a.kind}:{}),...(a.note?{assetNote:a.note}:{}),...(a.role?{assetRole:a.role}:{})};
  if(a.color){const src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${a.color}"/></svg>`);return {kind:'图片',title,src,color:a.color,assetId:a.id,...extra}}
  if(a.kind==='字体'||a.kind==='文本'||(!a.image&&!a.src&&(a.url||a.text||a.note)))return {kind:'文本',title,text:a.text||a.url||a.note||a.name,assetId:a.id,...extra};
  return {kind:['视频','音频'].includes(a.kind)?a.kind:'图片',title,src:a.src||a.image||'',assetId:a.id,...extra};

@@ -6,7 +6,7 @@ test('品牌色作为色块进入画布并保留颜色与资产标识',()=>{
  assert.equal(node.kind,'图片');assert.equal(node.assetId,'c');assert.equal(node.color,'#8064F2');assert.match(decodeURIComponent(node.src),/fill="#8064F2"/);
 });
 test('字体、商品链接和文本以可编辑文本节点呈现',()=>{
- assert.deepEqual(assetToCanvasData({id:'f',name:'思源黑体',kind:'字体'}),{kind:'文本',title:'思源黑体',text:'思源黑体',assetId:'f'});
+ assert.deepEqual(assetToCanvasData({id:'f',name:'思源黑体',kind:'字体'}),{kind:'文本',title:'思源黑体',text:'思源黑体',assetId:'f',assetKind:'字体'});
  assert.equal(assetToCanvasData({name:'商品',kind:'商品链接',url:'https://example.com/item'}).text,'https://example.com/item');
 });
 test('图片与视频保留素材来源',()=>{
@@ -22,8 +22,8 @@ test('新节点避开现有节点并保留首选横向位置',async()=>{
 });
 
 test('个人音视频保留媒体类型和源文件',()=>{
- assert.deepEqual(assetToCanvasData({id:'a',name:'录音',kind:'音频',src:'data:audio/test'}),{kind:'音频',title:'录音',src:'data:audio/test',assetId:'a'});
- assert.deepEqual(assetToCanvasData({id:'v',name:'视频',kind:'视频',src:'data:video/test'}),{kind:'视频',title:'视频',src:'data:video/test',assetId:'v'});
+ assert.deepEqual(assetToCanvasData({id:'a',name:'录音',kind:'音频',src:'data:audio/test'}),{kind:'音频',title:'录音',src:'data:audio/test',assetId:'a',assetKind:'音频'});
+ assert.deepEqual(assetToCanvasData({id:'v',name:'视频',kind:'视频',src:'data:video/test'}),{kind:'视频',title:'视频',src:'data:video/test',assetId:'v',assetKind:'视频'});
 });
 
 test('商品链接草稿区分有效地址与无效输入',async()=>{
@@ -68,4 +68,9 @@ test('只从明确的需求推断创意问答',async()=>{
  assert.deepEqual(inferCreativeAnswers('Meta Stories 广告，包含优惠价格'),[[2],[],[]]);
  assert.deepEqual(inferCreativeAnswers('4:5 信息流，促进转化，中英双语'),[[0],[2],[2]]);
  assert.deepEqual(inferCreativeAnswers('做一张广告'),[[],[],[]]);
+});
+
+test('Logo 和图形类型在进入画布后仍可区分',()=>{
+ assert.equal(assetToCanvasData({id:'logo',name:'Logo',kind:'Logo',image:'logo.png'}).assetKind,'Logo');
+ assert.equal(assetToCanvasData({id:'icon',name:'图标',kind:'Icon',image:'icon.png'}).assetKind,'Icon');
 });
