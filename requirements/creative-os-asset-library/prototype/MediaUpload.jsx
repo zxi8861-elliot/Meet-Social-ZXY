@@ -1,0 +1,13 @@
+import React,{useRef,useState} from 'react';
+import {Plus,Music,Play,X} from 'lucide-react';
+import {resolveHistoryAsset} from './history-assets';
+import './media-upload.css';
+
+// Reuses the assets saved in 我的资产库, filtered to the requested media type.
+export default function MediaUpload({type,onFile,label}){
+ const [menu,M]=useState(false),[picker,P]=useState(false),[assets,A]=useState([]),[error,E]=useState('');
+ const input=useRef(null);
+ const openLibrary=()=>{let saved=[];try{saved=JSON.parse(localStorage.getItem('cbos-library-assets-v1')||'[]')}catch{}A(saved.filter(a=>(a.type||a.item?.type)===type&&a.item?.status==='成功'&&(type==='图片'?a.item.image:type==='视频'?a.item.video:a.item.audio)));E('');M(false);P(true)};
+ const choose=async item=>{try{const ref=type==='图片'?item.image:type==='视频'?item.video:item.audio;const url=await resolveHistoryAsset(ref);if(!url)throw Error();const response=await fetch(url);if(!response.ok)throw Error();const blob=await response.blob();onFile([new File([blob],item.name||('素材.'+(type==='图片'?'png':type==='视频'?'mp4':'mp3')),{type:blob.type||({'图片':'image/png','视频':'video/mp4','音频':'audio/mpeg'}[type])})]);P(false)}catch{E('素材暂不可用，请选择其他素材')}};
+ return <><div className="media-upload-anchor"><button type="button" className="image-batch-add media-upload-trigger" aria-label={label||'添加'+type} aria-expanded={menu} onClick={()=>M(!menu)}><Plus size={23}/><span>添加{type}</span></button>{menu&&<div className="media-source-menu" role="menu"><button type="button" role="menuitem" onClick={()=>{M(false);input.current?.click()}}>本地上传</button><button type="button" role="menuitem" onClick={openLibrary}>从资产库选择</button></div>}<input ref={input} type="file" accept={type==='图片'?'image/*':type==='视频'?'video/*':'audio/*'} hidden onChange={e=>{if(e.target.files?.length)onFile(e.target.files);e.target.value=''}}/></div>{picker&&<div className="media-picker-mask" onMouseDown={e=>{if(e.target===e.currentTarget)P(false)}}><section className="media-picker" role="dialog" aria-modal="true" aria-label={'选择'+type+'素材'}><header><b>从资产库选择</b><button type="button" aria-label="关闭素材选择" onClick={()=>P(false)}><X size={18}/></button></header><div className="media-picker-grid">{assets.length?assets.map(({item},i)=><button type="button" key={item.id||i} title={item.name} onClick={()=>choose(item)}><span>{type==='图片'?<img src={item.image} alt=""/>:type==='视频'?(item.image?<><img src={item.image} alt=""/><Play size={20} className="media-picker-play"/></>:<Play size={24}/>):<Music size={24}/>}</span><small>{item.name||type+'素材'}</small></button>):<p>暂无可用的{type}素材</p>}</div>{error&&<p className="media-picker-error">{error}</p>}</section></div>}</>;
+}

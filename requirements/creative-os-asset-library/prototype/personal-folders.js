@@ -1,0 +1,3 @@
+const KEY='cbos-personal-folders-v1';
+export function readFolders(){try{const list=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(list)?list:[]}catch{return []}}
+export function createFolder(name,parentId=''){const trimmed=name.trim();if(!trimmed)return {ok:false,error:'请输入文件夹名称'};const list=readFolders();if(list.some(f=>f.parentId===parentId&&f.name===trimmed))return {ok:false,error:'当前目录已有同名文件夹'};const folder={id:crypto.randomUUID(),name:trimmed,parentId};try{localStorage.setItem(KEY,JSON.stringify([...list,folder]));window.dispatchEvent(new Event('cbos-folders-updated'));return {ok:true,folder}}catch{return {ok:false,error:'保存失败，请检查浏览器存储空间'}}}
