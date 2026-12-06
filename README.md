@@ -7,6 +7,7 @@
 | 需求 | 内容 | 状态 |
 | --- | --- | --- |
 | [Creative OS 工作流工具](requirements/creative-os-tools/) | 将画布工作流封装成工具、使用与管理结果 | 交互原型与需求交接，待正式评审 |
+| [Creative OS 画布资产库与生产引用](requirements/creative-os-asset-library/) | 素材分类、文件夹及品牌色／字体／Logo 的创作引用 | 交互原型与需求说明，待评审 |
 
 ## 今后如何添加需求
 
