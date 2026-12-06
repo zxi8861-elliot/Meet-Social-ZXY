@@ -74,3 +74,12 @@ test('Logo 和图形类型在进入画布后仍可区分',()=>{
  assert.equal(assetToCanvasData({id:'logo',name:'Logo',kind:'Logo',image:'logo.png'}).assetKind,'Logo');
  assert.equal(assetToCanvasData({id:'icon',name:'图标',kind:'Icon',image:'icon.png'}).assetKind,'Icon');
 });
+
+test('保存并重新添加颜色或字体参考时保留素材用途',async()=>{
+ const {canvasAssetForSave}=await import('../project-context-model.js');
+ const original={title:'京东红',kind:'图片',assetKind:'品牌色',color:'#E1251B',src:'red.svg'};
+ const saved=canvasAssetForSave(original);assert.equal(saved.kind,'图片');assert.equal(saved.referenceKind,'品牌色');
+ const node=assetToCanvasData({...saved,id:'saved-color'});assert.equal(node.assetKind,'品牌色');assert.equal(node.color,'#E1251B');
+ const font=canvasAssetForSave({title:'字体',kind:'图片',isFontReference:true,text:'京东',fontName:'思源',src:'text.png'});
+ const restored=assetToCanvasData({...font,id:'saved-font'});assert.equal(restored.isFontReference,true);assert.equal(restored.text,'京东');assert.equal(restored.fontName,'思源');
+});

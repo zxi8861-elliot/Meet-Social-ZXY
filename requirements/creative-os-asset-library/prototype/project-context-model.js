@@ -1,5 +1,5 @@
 export function assetToCanvasData(a){
- const title=a.name||'项目素材';const extra={...(a.kind?{assetKind:a.kind}:{}),...(a.note?{assetNote:a.note}:{}),...(a.role?{assetRole:a.role}:{})};
+ const title=a.name||'项目素材';const extra={...((a.referenceKind||a.kind)?{assetKind:a.referenceKind||a.kind}:{}),...(a.isFontReference?{isFontReference:true,text:a.text,fontName:a.fontName,fontId:a.fontId,contain:true}:{}),...(a.note?{assetNote:a.note}:{}),...(a.role?{assetRole:a.role}:{})};
  if(a.color){const src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${a.color}"/></svg>`);return {kind:'图片',title,src,color:a.color,assetId:a.id,...extra}}
  if(a.kind==='字体'||a.kind==='文本'||(!a.image&&!a.src&&(a.url||a.text||a.note)))return {kind:'文本',title,text:a.text||a.url||a.note||a.name,assetId:a.id,...extra};
  return {kind:['视频','音频'].includes(a.kind)?a.kind:'图片',title,src:a.src||a.image||'',assetId:a.id,...extra};
@@ -66,4 +66,11 @@ export function inferCreativeAnswers(query){
  if(/中英双语|中英文|中英两种/.test(text))answers[2].push(2);
  else {if(/中文/.test(text))answers[2].push(0);if(/英文|英语/.test(text))answers[2].push(1)}
  return answers;
+}
+
+// Store media type for filtering and semantic type separately for later reuse.
+export function canvasAssetForSave(data){
+ return {name:data.title||'画布素材',kind:data.kind||'图片',src:data.src,poster:data.poster,text:data.text,
+  ...(data.assetKind?{referenceKind:data.assetKind}:{}),...(data.color?{color:data.color}:{}),
+  ...(data.assetNote?{note:data.assetNote}:{}),...(data.isFontReference?{isFontReference:true,fontName:data.fontName,fontId:data.fontId}:{} )};
 }
