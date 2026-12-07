@@ -83,3 +83,11 @@ test('保存并重新添加颜色或字体参考时保留素材用途',async()=>
  const font=canvasAssetForSave({title:'字体',kind:'图片',isFontReference:true,text:'京东',fontName:'思源',src:'text.png'});
  const restored=assetToCanvasData({...font,id:'saved-font'});assert.equal(restored.isFontReference,true);assert.equal(restored.text,'京东');assert.equal(restored.fontName,'思源');
 });
+
+test('项目手册的项目颜色、字体和案例按当前项目映射',async()=>{
+ const {mapLegacySnapshot}=await import('../project-context-model.js');
+ const p=mapLegacySnapshot({brandId:'b',projectId:'p',handbook:{projectColors:[{name:'活动红',hex:'#E1251B'}],textStyles:[{font:'思源黑体',role:'标题',weight:'700'}],references:[{name:'案例图',src:'/case.png'}]}});
+ const assets=p.assets.filter(a=>a.group==='项目规范');
+ assert.deepEqual(assets.map(a=>a.kind),['品牌色','字体','参考图']);
+ assert.equal(assets[1].name,'思源黑体');assert.match(assets[1].note,/标题/);assert.equal(assets[2].image,'/case.png');
+});

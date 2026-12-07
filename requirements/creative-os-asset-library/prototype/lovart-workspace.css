@@ -699,3 +699,4 @@
 .pc-product-row>button{flex:none;cursor:pointer}
 .pc-product-row .pc-preview{border-radius:7px;overflow:hidden}
 .pc-product-row .pc-product-info small:last-child{overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.pc-current-project-rules .pc-rule-section-empty{margin:0;padding:12px 0;color:#909099;font-size:12px}
