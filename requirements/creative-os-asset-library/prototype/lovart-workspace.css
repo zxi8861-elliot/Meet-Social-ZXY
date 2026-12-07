@@ -584,3 +584,11 @@
 .editor .pc-section-icon .pc-asset-label b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.editor .pc-section-icon .pc-preview img{padding:8px!important}.editor .pc-section-icon .pc-row-actions{right:0;top:0;gap:0}.editor .pc-section-icon .pc-row-actions button{min-width:19px;width:19px;height:20px;font-size:10px}
 .editor .node-prompt>.quick-assets{position:absolute;bottom:calc(100% + 8px);left:0;right:auto;width:320px;max-height:330px;z-index:60;font-size:12px}
 .editor .node-prompt .quick-assets button{background:transparent;border:0;cursor:pointer}.editor .node-prompt .quick-assets .quick-assets-search input{color:#eee}.editor .node-prompt .quick-assets .quick-asset-main{width:100%}
+.editor .pc-picker-v2{display:flex;flex-direction:column}
+.editor .pc-picker-v2 .pc-picker-list{flex:1;min-height:0;overflow:auto}
+.editor .pc-picker-v2 .pc-subpage-add,.editor .pc-picker-v2 .pc-personal-actions{order:10;flex:none;margin-top:auto;padding:12px;border-top:1px solid #343438;background:#1c1c1e}
+.editor .pc-hover-preview{width:270px;height:270px;display:grid;place-items:center;background:#242426;border-radius:10px;overflow:hidden}.editor .pc-hover-preview img{width:100%;height:100%;object-fit:contain}
+.pc-hover-preview{width:270px;height:270px;display:grid;place-items:center;background:#242426;border-radius:10px;overflow:hidden}.pc-hover-preview img{width:100%;height:100%;object-fit:contain}
+.editor .pc-asset-wrap .pc-row-actions{inset:auto 0 0 auto;position:absolute}.editor .pc-asset-wrap .pc-row-actions button:first-child{position:absolute;bottom:calc(100% + 7px);right:0}.editor .pc-section-label button{display:flex;align-items:center;gap:3px}
+.editor .pc-asset-wrap .pc-row-actions{position:static}.editor .pc-asset-wrap .pc-row-actions button:first-child{position:absolute;top:5px;right:5px;bottom:auto}.editor .pc-asset-wrap .pc-row-actions button:last-child{position:absolute;bottom:0;right:0}.editor .pc-asset-label{padding-right:22px}
+.editor .pc-picker-list{display:flex;flex-direction:column}.editor .pc-picker-list>.pc-create-action{order:10;position:sticky;bottom:0;align-self:flex-start;z-index:3;margin-top:auto}
