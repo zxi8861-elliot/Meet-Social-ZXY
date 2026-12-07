@@ -601,3 +601,30 @@
 .editor .pc-picker-v2 .pc-picker-list > .pc-grid{margin-top:0}
 .editor .pc-picker-v2 .pc-folder-grid:empty{display:none}
 .editor .pc-picker-v2 .pc-picker-list:has(> .pc-folder-grid){padding-bottom:4px}
+
+/* Canvas move: a focused destination picker and a separate confirmation. */
+.canvas-move-modal .ant-modal-content{padding:24px;background:#202024;border:1px solid #3b3b41;border-radius:14px;box-shadow:0 20px 60px #0009;outline:none}
+.canvas-move-modal .ant-modal-header{margin:0 0 8px;background:transparent}
+.canvas-move-modal .ant-modal-title{font-size:16px;font-weight:600;color:#f2f2f4;line-height:24px}
+.canvas-move-modal .ant-modal-close{top:18px;right:18px;color:#9c9ca5}
+.canvas-move-modal .ant-modal-close:hover{color:#fff;background:#35353a}
+.canvas-move-modal .ant-modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
+.canvas-move-modal .ant-modal-footer .ant-btn{height:34px;margin:0;padding:0 16px;border-radius:7px}
+.canvas-move-description{margin:0 0 16px;color:#a6a6af;font-size:13px}
+.canvas-move-modal .canvas-move-search.ant-input-affix-wrapper{height:38px;padding:0 12px;border:1px solid #3b3b42;border-radius:8px;background:#18181b;box-shadow:none}
+.canvas-move-search .ant-input-prefix{margin-right:9px;color:#888892}
+.canvas-move-list{max-height:min(340px,44vh);overflow:auto;margin:12px -4px 0;padding:0 4px;scrollbar-width:thin}
+.canvas-move-list .canvas-move-group>b{display:block;padding:16px 10px 6px;color:#8c8c96;font-size:12px;font-weight:500}
+.canvas-move-list .canvas-move-item,.canvas-move-list .canvas-move-group .canvas-move-item{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 10px;text-align:left;border:1px solid transparent;border-radius:8px;background:transparent;color:#dadade;cursor:pointer}
+.canvas-move-list .canvas-move-item:hover{background:#2b2b30}
+.canvas-move-list .canvas-move-item.active{background:#343047;border-color:#6e5dc5;color:#fff}
+.canvas-move-folder{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:6px;background:#323238;color:#b6b6c0}
+.canvas-move-item.active .canvas-move-folder{background:#4b426b;color:#d4caff}
+.canvas-move-item-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+.canvas-move-item small{color:#8f8f99;font-size:11px}
+.canvas-move-check{color:#c7baff;font-size:15px}
+.canvas-move-empty{padding:38px 0;text-align:center;color:#898991;font-size:13px}
+.canvas-move-confirm .ant-modal-header{margin-bottom:16px}
+.canvas-move-confirm-copy{margin:0;color:#c1c1c9;font-size:14px;line-height:1.75}
+.canvas-move-confirm-question{margin:14px 0 0;color:#f1f1f3;font-size:14px;font-weight:500}
+.canvas-move-confirm .ant-modal-footer{margin-top:24px}
