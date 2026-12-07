@@ -1,0 +1,19 @@
+/* The host supplies the global navigation, so remove its 188px from the
+   embedded reference layout and from its viewport-based grid breakpoints. */
+.side-nav { display: none !important; }
+.main-shell { margin-left: 0 !important; }
+body { min-width: 992px; }
+@media (min-width: 993px) {
+  .brand-grid, .canvas-grid, .output-grid, .product-grid, .color-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1133px) {
+  .ci-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ci-filters { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+/* Match the production project-space hierarchy and card proportions. */
+.page{max-width:none;padding:30px 24px 70px}.page-head h1{font-size:20px}.brand-grid{grid-template-columns:repeat(auto-fill,minmax(210px,236px));gap:16px}.brand-card{height:236px;min-height:0;padding:8px;border:0;border-radius:24px;background:#1d1d1f}.brand-card:hover{background:#29292c}.brand-card__top{height:157px;display:block;position:relative}.brand-card__logo{width:100%;height:157px;border:0;border-radius:18px;background:#242426;font-size:30px;color:#aaa}.brand-card__logo img{width:100%;height:100%;object-fit:cover}.brand-card h3{position:absolute;top:167px;left:4px;font-size:14px;white-space:nowrap}.brand-card__top>div:last-child>p{display:none}.brand-card__meta{display:flex;justify-content:space-between;margin:17px 4px 0;font-size:11px;gap:7px}.brand-card__row{display:block;white-space:nowrap}.brand-card__row:first-child span:first-child,.brand-card__row:last-child span:first-child{display:none}.brand-card--add{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:24px}.detail-layout{grid-template-columns: minmax(260px,360px) minmax(0,1fr);gap:20px}.project-rail{max-height:calc(100vh - 100px)}.field-group,.panel{border-radius:20px}.field-group__head{border-bottom:0;background:transparent}.field-group__head h3{font-size:14px}
+.brand-card__top .tiny{display:none}.brand-card__meta{margin-top:36px}.brand-card__top h3{top:164px}.brand-card__row b{font-weight:400}.brand-card__row:first-child b:after{content:'项目';margin-left:3px}
+.detail-layout>main>.panel-title{display:none}.detail-layout>main>.field-group{background:transparent;border:0;border-radius:0;overflow:visible}.detail-layout>main>.field-group>.field-group__head{display:none}.detail-layout>main>.field-group>.field-grid{gap:16px;background:transparent}.detail-layout>main>.field-group .field-card{border:0;border-radius:22px;background:#1d1d20;padding:20px}.detail-layout>main>.field-group .field-card.span-2{grid-column:span 1}.detail-layout>main>.field-group:first-of-type .field-grid{grid-template-columns:1fr 1fr}.detail-layout>main>.field-group:first-of-type .field-card{min-height:135px}.detail-layout .field-help,.detail-layout .field-state{display:none}.detail-layout .field-card__head{margin-bottom:10px}.detail-layout .asset-grid{grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px}.detail-layout .asset-preview{height:105px;min-height:105px}.detail-layout .collection-card .ant-card-meta-description{display:none}.detail-layout .collection-card .ant-card-actions{display:none}.detail-layout .collection-card:hover .ant-card-actions,.detail-layout .collection-card:focus-within .ant-card-actions{display:flex}.detail-layout .upload-card{min-height:105px}.detail-layout .project-rail{background:transparent;border:0;border-right:1px solid #29292b;border-radius:0}.detail-layout .project-rail__body{padding-left:0}.detail-layout .project-row{background:#1f1f22;padding:14px;margin-bottom:8px}
+@media(max-width:1050px){.detail-layout>main>.field-group .field-card.span-2{grid-column:span 2}}
