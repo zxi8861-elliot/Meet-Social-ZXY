@@ -38,3 +38,6 @@
 .agent-memory-project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eee}
 .agent-memory-project small,.agent-memory-hint{display:block;color:#93939c;font-size:12px}
 .agent-memory-hint{margin-top:8px;line-height:1.5}
+.agent-memory-project>span:nth-child(2){flex:1}
+.agent-memory-project .ant-switch{flex:none}
+.editor .agent-inline-ref--pending{opacity:.48}
