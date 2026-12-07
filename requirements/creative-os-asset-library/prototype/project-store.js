@@ -59,7 +59,7 @@ export function readProjectBoards(project){
   try{const saved=JSON.parse(localStorage.getItem(entry.key)||'null');return {...entry,name:saved?.name||entry.name,cover:saved?.nodes?.find(n=>n.data?.src)?.data.src||''}}catch{return entry}
  });
 }
-export function moveProjectBoard(key,projectId,name){if(!key?.startsWith('cbos-project-board'))return;let index=[];try{index=JSON.parse(localStorage.getItem(BOARDS_KEY)||'[]')}catch{};const next=index.filter(x=>x.key!==key);if(projectId)next.push({key,projectId,name});localStorage.setItem(BOARDS_KEY,JSON.stringify(next))}
+export function moveProjectBoard(key,projectId,name){if(!key)return;let index=[];try{index=JSON.parse(localStorage.getItem(BOARDS_KEY)||'[]')}catch{};const next=index.filter(x=>x.key!==key);if(projectId)next.push({key,projectId,name});localStorage.setItem(BOARDS_KEY,JSON.stringify(next))}
 export function createProjectBoard(project){
  const entry={key:'cbos-project-board-'+project.id+'-'+crypto.randomUUID(),projectId:project.id,name:project.project+' · 新画布'};
  let index=[];try{index=JSON.parse(localStorage.getItem(BOARDS_KEY)||'[]')}catch{}
