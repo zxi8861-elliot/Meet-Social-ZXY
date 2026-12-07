@@ -6,7 +6,7 @@ import LegacyProjectSpace from './LegacyProjectSpace';
 import ProjectTypography from './ProjectTypography';
 import ProjectWorkspace,{AssetPicker,AssetFilter,addPersonalAsset,usePersonalAssets,useProject,useProjects,selectProject,assetToCanvasData,findCanvasPosition} from './ProjectContext';
 import React,{useState,useCallback,useEffect,useRef} from 'react';
-import {ConfigProvider,theme,message,Dropdown,Switch,Modal} from 'antd';
+import {ConfigProvider,theme,message,Dropdown,Switch,Modal,Input} from 'antd';
 import zhCN from 'antd/locale/zh_CN';
 import {createRoot} from 'react-dom/client';
 import {ReactFlow,ReactFlowProvider,Background,MiniMap,Controls,Handle,NodeToolbar,Position,addEdge,useNodesState,useEdgesState,useReactFlow,useViewport,getNodesBounds} from '@xyflow/react';
