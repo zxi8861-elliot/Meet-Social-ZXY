@@ -700,3 +700,10 @@
 .pc-product-row .pc-preview{border-radius:7px;overflow:hidden}
 .pc-product-row .pc-product-info small:last-child{overflow:visible;white-space:normal;overflow-wrap:anywhere}
 .pc-current-project-rules .pc-rule-section-empty{margin:0;padding:12px 0;color:#909099;font-size:12px}
+.editor .node-prompt-editor{min-height:92px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;color:#eee;font-size:14px;line-height:1.8;cursor:text}
+.editor .node-prompt-editor:empty:before{content:attr(data-placeholder);color:#777;pointer-events:none}
+.editor .node-inline-ref{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;max-width:220px;padding:2px 5px 2px 3px;margin:0 2px;border:1px solid #505057;border-radius:5px;background:#35353b;color:#eee;line-height:20px;white-space:nowrap;user-select:all}
+.editor .node-inline-ref>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor .node-inline-ref i{width:19px;height:19px;flex:none;border-radius:4px}.editor .node-inline-ref i.font-ref-icon{display:grid;place-items:center;background:#4b4b52;font-style:normal;font-size:11px}
+.editor .node-prompt-editor{flex:1;padding:14px 2px 2px;line-height:1.55}
+.editor .node-inline-ref i.font-ref-icon:before{content:'Aa'}
