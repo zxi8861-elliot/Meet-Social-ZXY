@@ -690,3 +690,12 @@
 .editor .pc-section-font .pc-font-sample{display:block;width:auto;height:auto;aspect-ratio:auto;border:0;border-radius:0;background:transparent;font-size:19px;line-height:1;font-weight:600}
 .editor .pc-section-font .pc-asset-label{width:100%;min-width:0;padding:0}
 .editor .pc-section-font .pc-asset-label b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;font-weight:400}
+
+/* Product search and metadata follow the project product library. */
+.editor .pc-product-search{padding-top:5px;padding-bottom:8px}
+.pc-product-count{padding:4px 0 2px;color:#91919a;font-size:11px}
+.pc-product-row .pc-product-info{gap:3px}
+.pc-product-row .pc-product-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.pc-product-row>button{flex:none;cursor:pointer}
+.pc-product-row .pc-preview{border-radius:7px;overflow:hidden}
+.pc-product-row .pc-product-info small:last-child{overflow:visible;white-space:normal;overflow-wrap:anywhere}
