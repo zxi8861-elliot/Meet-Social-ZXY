@@ -33,3 +33,8 @@
 .agent-hil-choices{display:grid;gap:8px}.agent-hil-choices label{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#29292d;border:1px solid #3a3a40;border-radius:8px;cursor:pointer}.agent-hil-choices input{accent-color:#7160e7}
 .editor .agent-header>b{min-width:0}
 .editor .agent-header .agent-memory-entry.ant-btn{width:auto;min-width:60px;padding-inline:7px}
+.agent-memory-project{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:18px;border:1px solid #39393f;border-radius:8px;background:#252529}
+.agent-memory-project>span:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:3px}
+.agent-memory-project b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eee}
+.agent-memory-project small,.agent-memory-hint{display:block;color:#93939c;font-size:12px}
+.agent-memory-hint{margin-top:8px;line-height:1.5}
