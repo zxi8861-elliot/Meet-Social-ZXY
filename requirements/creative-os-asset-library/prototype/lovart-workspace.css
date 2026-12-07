@@ -628,3 +628,24 @@
 .canvas-move-confirm-copy{margin:0;color:#c1c1c9;font-size:14px;line-height:1.75}
 .canvas-move-confirm-question{margin:14px 0 0;color:#f1f1f3;font-size:14px;font-weight:500}
 .canvas-move-confirm .ant-modal-footer{margin-top:24px}
+
+/* Move destination: personal folders and project tree use separate tabs. */
+.canvas-move-destination .ant-modal-content{padding:24px 26px;border-radius:15px}
+.canvas-move-destination .ant-modal-header{margin-bottom:20px}
+.canvas-move-tabs{display:inline-flex;gap:2px;padding:3px;margin-bottom:16px;border-radius:9px;background:#303034}
+.canvas-move-tabs button{height:29px;min-width:58px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#9d9da5;font-size:13px;cursor:pointer}
+.canvas-move-tabs button.active{background:#1e1e21;color:#f3f3f4}
+.canvas-move-tree{padding:12px;border:1px solid #3a3a40;border-radius:11px}
+.canvas-move-tree .canvas-move-list{height:240px;max-height:35vh;margin:8px 0 0;padding:0;overflow:auto}
+.canvas-move-tree .canvas-move-group>b{display:none}
+.canvas-move-tree .canvas-move-brand{display:flex;align-items:center;gap:12px;width:100%;height:34px;padding:0 7px;border:0;border-radius:6px;background:transparent;color:#e1e1e5;text-align:left;cursor:pointer}
+.canvas-move-tree .canvas-move-brand:hover{background:#2b2b30}
+.canvas-move-tree .canvas-move-brand svg{color:#b2b2bb;transform:rotate(-90deg);transition:transform .14s}
+.canvas-move-tree .canvas-move-brand svg.expanded{transform:rotate(180deg)}
+.canvas-move-tree .canvas-move-group .canvas-move-item{width:calc(100% - 38px);min-height:32px;margin-left:38px;padding:5px 9px;border:0;border-radius:7px}
+.canvas-move-tree .canvas-move-item.active{background:#332860}
+.canvas-move-folders{height:290px;max-height:42vh;overflow:auto}
+.canvas-move-folder-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:14px;border:1px solid transparent;border-radius:9px;background:#2b2b30;color:#eee;text-align:left;cursor:pointer}
+.canvas-move-folder-card:hover{background:#333339}.canvas-move-folder-card.active{border-color:#7664d6;background:#332f48}
+.canvas-move-folder-card span{font-size:14px;font-weight:600}.canvas-move-folder-card small{color:#a0a0aa;font-size:12px}
+.canvas-move-destination .ant-modal-footer{margin-top:22px}
