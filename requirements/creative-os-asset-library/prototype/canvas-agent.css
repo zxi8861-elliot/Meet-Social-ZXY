@@ -41,3 +41,4 @@
 .agent-memory-project>span:nth-child(2){flex:1}
 .agent-memory-project .ant-switch{flex:none}
 .editor .agent-inline-ref--pending{opacity:.48}
+.agent-message-token-image{width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;flex:none}
