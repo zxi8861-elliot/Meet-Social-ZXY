@@ -42,3 +42,4 @@
 .agent-memory-project .ant-switch{flex:none}
 .editor .agent-inline-ref--pending{opacity:.48}
 .agent-message-token-image{width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;flex:none}
+.agent-progress{display:flex;flex-direction:column;gap:9px;margin:2px 0 18px;color:#929299;font-size:13px}.agent-progress-step{display:flex;align-items:center;gap:9px;line-height:1.4}.agent-progress-icon{width:16px;height:16px;display:grid;place-items:center;color:#999;flex:none}.agent-progress-step.is-active{color:#dedee3}.agent-progress-step.is-active .agent-progress-icon{animation:agent-progress-spin 1s linear infinite;color:#b7aaff}@keyframes agent-progress-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.agent-progress-step.is-active .agent-progress-icon{animation:none}}
